@@ -1,0 +1,95 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+1 24 "petcursor.manifest"
+ID_TABBY RCDATA "../assets/cat.png"
+ID_BLACK RCDATA "../assets/black.png"
+ID_NOIR RCDATA "../assets/noir.png"
+ID_MEOW WAVE "../assets/meow.wav"
+ID_PURR WAVE "../assets/purr.wav"
+ID_TAP WAVE "../assets/tap.wav"
+ID_FALL WAVE "../assets/fall.wav"
+ID_ROLL WAVE "../assets/roll.wav"
+ID_SLEEP WAVE "../assets/sleep.wav"
+ID_DOG_MEOW WAVE "../assets/dog-meow.wav"
+ID_DOG_PURR WAVE "../assets/dog-purr.wav"
+ID_DOG_SLEEP WAVE "../assets/dog-sleep.wav"
+ID_PUG_MEOW WAVE "../assets/pug-meow.wav"
+ID_PUG_PURR WAVE "../assets/pug-purr.wav"
+ID_PUG_SLEEP WAVE "../assets/pug-sleep.wav"
+ID_DACHSHUND_MEOW WAVE "../assets/dachshund-meow.wav"
+ID_DACHSHUND_PURR WAVE "../assets/dachshund-purr.wav"
+ID_DACHSHUND_SLEEP WAVE "../assets/dachshund-sleep.wav"
+ID_HAMSTER_MEOW WAVE "../assets/hamster-meow.wav"
+ID_HAMSTER_PURR WAVE "../assets/hamster-purr.wav"
+ID_HAMSTER_SLEEP WAVE "../assets/hamster-sleep.wav"
+ID_RABBIT_MEOW WAVE "../assets/rabbit-meow.wav"
+ID_RABBIT_PURR WAVE "../assets/rabbit-purr.wav"
+ID_RABBIT_SLEEP WAVE "../assets/rabbit-sleep.wav"
+ID_LIVE_HTML RCDATA "../live.html"
+ID_LIVE_ENGINE RCDATA "../engine.js"
+ID_LIVE_SCRIPT RCDATA "../live.js"
+ID_WEBVIEW_LOADER RCDATA "WebView2Loader.dll"
+ID_MEOW_2 WAVE "../assets/meow-2.wav"
+ID_MEOW_3 WAVE "../assets/meow-3.wav"
+ID_DOG_MEOW_2 WAVE "../assets/dog-meow-2.wav"
+ID_DOG_MEOW_3 WAVE "../assets/dog-meow-3.wav"
+ID_PUG_MEOW_2 WAVE "../assets/pug-meow-2.wav"
+ID_PUG_MEOW_3 WAVE "../assets/pug-meow-3.wav"
+ID_DACHSHUND_MEOW_2 WAVE "../assets/dachshund-meow-2.wav"
+ID_DACHSHUND_MEOW_3 WAVE "../assets/dachshund-meow-3.wav"
+ID_HAMSTER_MEOW_2 WAVE "../assets/hamster-meow-2.wav"
+ID_HAMSTER_MEOW_3 WAVE "../assets/hamster-meow-3.wav"
+ID_RABBIT_MEOW_2 WAVE "../assets/rabbit-meow-2.wav"
+ID_RABBIT_MEOW_3 WAVE "../assets/rabbit-meow-3.wav"
+ID_TAP_RIGHT WAVE "../assets/tap-right.wav"
+ID_TAP_BOTH WAVE "../assets/tap-both.wav"
+
+ID_REDPANDA_MEOW WAVE "../assets/redpanda-meow.wav"
+ID_REDPANDA_MEOW_2 WAVE "../assets/redpanda-meow-2.wav"
+ID_REDPANDA_MEOW_3 WAVE "../assets/redpanda-meow-3.wav"
+ID_REDPANDA_PURR WAVE "../assets/redpanda-purr.wav"
+ID_REDPANDA_SLEEP WAVE "../assets/redpanda-sleep.wav"
+ID_FENNEC_MEOW WAVE "../assets/fennec-meow.wav"
+ID_FENNEC_MEOW_2 WAVE "../assets/fennec-meow-2.wav"
+ID_FENNEC_MEOW_3 WAVE "../assets/fennec-meow-3.wav"
+ID_FENNEC_PURR WAVE "../assets/fennec-purr.wav"
+ID_FENNEC_SLEEP WAVE "../assets/fennec-sleep.wav"
+ID_RACCOON_MEOW WAVE "../assets/raccoon-meow.wav"
+ID_RACCOON_MEOW_2 WAVE "../assets/raccoon-meow-2.wav"
+ID_RACCOON_MEOW_3 WAVE "../assets/raccoon-meow-3.wav"
+ID_RACCOON_PURR WAVE "../assets/raccoon-purr.wav"
+ID_RACCOON_SLEEP WAVE "../assets/raccoon-sleep.wav"
+ID_OTTER_MEOW WAVE "../assets/otter-meow.wav"
+ID_OTTER_MEOW_2 WAVE "../assets/otter-meow-2.wav"
+ID_OTTER_MEOW_3 WAVE "../assets/otter-meow-3.wav"
+ID_OTTER_PURR WAVE "../assets/otter-purr.wav"
+ID_OTTER_SLEEP WAVE "../assets/otter-sleep.wav"
+
+ID_APP_ICON ICON "../assets/AppIcon.ico"
+#include "settings.rcinc"
+
+1 VERSIONINFO
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
+FILEFLAGSMASK 0x3f
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "PetCursor"
+            VALUE "FileVersion", "1.1.0"
+            VALUE "InternalName", "PetCursor"
+            VALUE "ProductName", "PetCursor"
+            VALUE "ProductVersion", "1.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

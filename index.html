@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PetCursor — питомец у курсора</title>
+    <link rel="icon" href="assets/AppIcon.png" />
+    <link rel="stylesheet" href="play.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#play" aria-label="PetCursor — площадка"><img src="assets/AppIcon.png" alt="" width="38" height="38" />Pet<span>Cursor</span></a>
+        <nav class="tabs" aria-label="Разделы">
+          <a id="playTab" href="#play" aria-current="page">Площадка</a>
+          <a id="sheetTab" href="#sheet">Кадры</a>
+        </nav>
+        <div class="top-actions">
+          <select id="coat" aria-label="Питомец"></select>
+          <button id="sound" type="button" aria-pressed="true">Звук</button>
+          <button id="settingsButton" type="button" aria-haspopup="dialog">Настройки</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="play" aria-label="Площадка">
+        <div id="field" tabindex="0" role="region" aria-label="Площадка питомца" aria-describedby="playHint">
+          <canvas id="pet" aria-hidden="true"></canvas>
+          <canvas id="pointer" aria-hidden="true" hidden></canvas>
+          <div class="field-info">
+            <span class="state"><span id="petName"></span><span id="status"></span></span>
+            <output id="diagnostic" for="diagnostics" aria-live="off" hidden></output>
+          </div>
+        </div>
+        <div class="play-controls">
+          <p id="playHint">Кликни для удара лапой. Потяни с зажатой кнопкой, чтобы взять игрушку. Прокрути для кувырка. С клавиатуры работают стрелки и пробел.</p>
+          <div class="quick-settings">
+            <label for="size">Размер</label>
+            <input type="range" min="24" max="180" value="96" id="size" />
+            <label for="volume">Громкость</label>
+            <input type="range" min="0" max="100" value="50" id="volume" />
+          </div>
+        </div>
+        <section class="action-section" aria-labelledby="actionTitle">
+          <h2 id="actionTitle">Действия</h2>
+          <div id="actions" role="group" aria-label="Действия питомца"></div>
+          <details class="reaction-details">
+            <summary>Другие реакции</summary>
+            <p id="motionHint" hidden>Другие реакции доступны, когда включено движение.</p>
+            <fieldset id="reactions" aria-label="Другие реакции питомца">
+              <div id="reactionButtons" class="reactions"></div>
+            </fieldset>
+          </details>
+        </section>
+      </section>
+
+      <section hidden id="sheet" aria-label="Кадры">
+        <div class="sheet-toolbar">
+          <canvas id="preview" width="192" height="192" aria-hidden="true"></canvas>
+          <div class="sheet-controls">
+            <output id="count" aria-live="off"></output>
+            <div class="sheet-buttons">
+              <button id="prev" type="button" aria-label="Предыдущий кадр">←</button>
+              <button id="pause" type="button">Пауза</button>
+              <button id="next" type="button" aria-label="Следующий кадр">→</button>
+              <label class="sr-only" for="speed">Скорость воспроизведения</label>
+              <select id="speed">
+                <option value="0.25">0,25×</option>
+                <option value="0.5">0,5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+              <button id="save" type="button">Скачать PNG</button>
+            </div>
+            <p id="exportStatus" role="status"></p>
+          </div>
+        </div>
+        <div id="rows" role="group" aria-label="Ряды анимации"></div>
+      </section>
+    </main>
+
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <div class="settings-header">
+        <h2 id="settingsTitle">Настройки</h2>
+        <button type="button" id="settingsClose" autofocus>Готово</button>
+      </div>
+      <form id="preferences">
+        <fieldset>
+          <legend>Движение</legend>
+          <label class="setting" for="sleepSeconds">
+            Засыпает через
+            <select id="sleepSeconds" data-pref="sleepSeconds">
+              <option value="10">10 секунд</option>
+              <option value="15">15 секунд</option>
+              <option value="30" selected>30 секунд</option>
+              <option value="60">1 минуту</option>
+              <option value="120">2 минуты</option>
+              <option value="0">Никогда</option>
+            </select>
+          </label>
+          <label class="setting range-setting" for="sensitivity">
+            Чувствительность <output id="sensitivityValue" aria-live="off" for="sensitivity"></output>
+            <input id="sensitivity" data-pref="sensitivity" type="range" min="0.5" max="2" step="0.1" />
+          </label>
+          <label class="setting range-setting" for="pace">
+            Скорость питомца <output id="paceValue" aria-live="off" for="pace"></output>
+            <input id="pace" data-pref="speed" type="range" min="0.5" max="2" step="0.1" />
+          </label>
+          <label class="setting range-setting" for="distance">
+            Дистанция от указателя <output id="distanceValue" aria-live="off" for="distance"></output>
+            <input id="distance" data-pref="distance" type="range" min="0.5" max="2" step="0.1" />
+          </label>
+          <label class="setting check-setting" for="personality">
+            Характер питомца
+            <input id="personality" data-pref="personality" type="checkbox" />
+            <small>Питомец сам проявляет характер во время игры.</small>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Внешний вид</legend>
+          <label class="setting range-setting" for="opacity">
+            Непрозрачность питомца <output id="opacityValue" aria-live="off" for="opacity"></output>
+            <input id="opacity" data-pref="opacity" type="range" min="15" max="100" step="5" />
+          </label>
+          <label class="setting check-setting" for="precise">
+            Точный указатель
+            <input id="precise" data-pref="precise" type="checkbox" />
+            <small>Точка всегда показывает, куда придётся клик.</small>
+          </label>
+          <label class="setting check-setting" for="lessMotion">
+            Меньше движения
+            <input id="lessMotion" data-pref="reducedMotion" type="checkbox" />
+            <small>Уменьшает резкие движения. Учитывает системную настройку.</small>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Звук</legend>
+          <label class="setting check-setting" for="soundVoice">
+            Голос
+            <input id="soundVoice" data-pref="soundVoice" type="checkbox" />
+          </label>
+          <label class="setting range-setting" for="voiceVolume">
+            Громкость голоса <output id="voiceVolumeValue" aria-live="off" for="voiceVolume"></output>
+            <input id="voiceVolume" data-pref="voiceVolume" type="range" min="0" max="100" step="5" />
+          </label>
+          <label class="setting check-setting" for="soundClick">
+            Удары лапой
+            <input id="soundClick" data-pref="soundClick" type="checkbox" />
+          </label>
+          <label class="setting range-setting" for="clickVolume">
+            Громкость ударов <output id="clickVolumeValue" aria-live="off" for="clickVolume"></output>
+            <input id="clickVolume" data-pref="clickVolume" type="range" min="0" max="100" step="5" />
+          </label>
+          <label class="setting check-setting" for="soundEffects">
+            Звуки движения
+            <input id="soundEffects" data-pref="soundEffects" type="checkbox" />
+          </label>
+          <label class="setting range-setting" for="motionVolume">
+            Громкость движения <output id="motionVolumeValue" aria-live="off" for="motionVolume"></output>
+            <input id="motionVolume" data-pref="motionVolume" type="range" min="0" max="100" step="5" />
+          </label>
+          <label class="setting check-setting" for="soundRest">
+            Сон
+            <input id="soundRest" data-pref="soundRest" type="checkbox" />
+          </label>
+          <label class="setting range-setting" for="restVolume">
+            Громкость сна <output id="restVolumeValue" aria-live="off" for="restVolume"></output>
+            <input id="restVolume" data-pref="restVolume" type="range" min="0" max="100" step="5" />
+          </label>
+          <label class="setting check-setting" for="soundShake">
+            Встряска
+            <input id="soundShake" data-pref="soundShake" type="checkbox" />
+          </label>
+          <label class="setting range-setting" for="shakeVolume">
+            Громкость встряски <output id="shakeVolumeValue" aria-live="off" for="shakeVolume"></output>
+            <input id="shakeVolume" data-pref="shakeVolume" type="range" min="0" max="100" step="5" />
+          </label>
+          <label class="setting check-setting" for="night">
+            Ночной режим
+            <input id="night" data-pref="night" type="checkbox" />
+            <small>Приглушает звуки и убирает громкие эффекты.</small>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Производительность</legend>
+          <label class="setting" for="fpsLimit">
+            Частота отрисовки
+            <select id="fpsLimit" data-pref="fps">
+              <option value="60">До 60 FPS</option>
+              <option value="120">До 120 FPS</option>
+              <option value="144">До 144 FPS</option>
+              <option value="240">До 240 FPS</option>
+              <option value="0">Частота экрана</option>
+            </select>
+          </label>
+          <label class="setting check-setting" for="energy">
+            Экономия энергии
+            <input id="energy" data-pref="energy" type="checkbox" />
+            <small>До 30 FPS и меньше деталей на экранах с высокой плотностью пикселей.</small>
+          </label>
+          <label class="setting check-setting" for="diagnostics">
+            Диагностика
+            <input id="diagnostics" data-pref="diagnostics" type="checkbox" />
+            <small>Показывает FPS и расстояние до указателя.</small>
+          </label>
+        </fieldset>
+        <button id="resetSettings" type="button">Сбросить настройки</button>
+      </form>
+    </dialog>
+
+    <script src="engine.js"></script>
+    <script src="play.js"></script>
+  </body>
+</html>

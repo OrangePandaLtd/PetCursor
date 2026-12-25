@@ -1,0 +1,15 @@
+[package]
+name = "petcursor-core"
+version = "1.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = "symbols"

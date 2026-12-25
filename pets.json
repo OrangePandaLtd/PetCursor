@@ -1,0 +1,18 @@
+[
+  {"id":"orange","title":"Рыжик","animal":"cat","item":"yarn","voice":"cat","fallback":"cat","temper":"hunter","speed":1.14},
+  {"id":"charcoal","title":"Уголёк","animal":"cat","item":"yarn","voice":"cat","fallback":"black","temper":"curious","speed":1.02},
+  {"id":"black","title":"Ночка","animal":"cat","item":"yarn","voice":"cat","fallback":"noir","temper":"calm","speed":0.96},
+  {"id":"dog","title":"Пёс","animal":"dog","item":"ball","voice":"dog","fallback":"cat","temper":"eager","speed":1.2},
+  {"id":"pug","title":"Мопс","animal":"pug","item":"bone","voice":"pug","fallback":"black","temper":"sleepy","speed":0.84},
+  {"id":"dachshund","title":"Такса","animal":"dachshund","item":"stick","voice":"dachshund","fallback":"cat","temper":"sniffer","speed":1.07},
+  {"id":"hamster","title":"Хомяк","animal":"hamster","item":"seed","voice":"hamster","fallback":"cat","temper":"nibbler","speed":1.18},
+  {"id":"rabbit","title":"Кролик","animal":"rabbit","item":"carrot","voice":"rabbit","fallback":"black","temper":"jumper","speed":1.12},
+  {"id":"snow","title":"Снежок","animal":"cat","item":"yarn","voice":"cat","fallback":"black","temper":"calm","speed":0.94},
+  {"id":"silver","title":"Дымок","animal":"cat","item":"yarn","voice":"cat","fallback":"black","temper":"curious","speed":1.05},
+  {"id":"cocoa","title":"Какао","animal":"cat","item":"yarn","voice":"cat","fallback":"cat","temper":"hunter","speed":1.1},
+  {"id":"redpanda","title":"Красная панда","animal":"redpanda","item":"bamboo","voice":"redpanda","fallback":"cat","temper":"panda","speed":0.92},
+  {"id":"fennec","title":"Фенек","animal":"fennec","item":"ball","voice":"fennec","fallback":"cat","temper":"fennec","speed":1.22},
+  {"id":"raccoon","title":"Енот","animal":"raccoon","item":"apple","voice":"raccoon","fallback":"black","temper":"raccoon","speed":1.04},
+  {"id":"otter","title":"Выдра","animal":"otter","item":"shell","voice":"otter","fallback":"black","temper":"otter","speed":1.1},
+  {"id":"corgi","title":"Коржик","animal":"dog","item":"none","voice":"dog","fallback":"cat","temper":"eager","speed":1.04}
+]

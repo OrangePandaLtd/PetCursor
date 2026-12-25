@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="1984" viewBox="0 0 512 1984">
+<title>PetCursor sprite guide</title>
+<pattern id="cell" width="64" height="64" patternUnits="userSpaceOnUse">
+<path d="M0 0H64V64H0Z" fill="none" stroke="#678091"/>
+<path d="M28 32h8m-4 -4v8" fill="none" stroke="#cd4661"/>
+</pattern>
+<rect width="512" height="1984" fill="url(#cell)"/>
+<g font-family="sans-serif" font-size="9" fill="#325169">
+<text x="4" y="12">0 Run E</text>
+<text x="4" y="76">1 Run SE</text>
+<text x="4" y="140">2 Run S</text>
+<text x="4" y="204">3 Run SW</text>
+<text x="4" y="268">4 Run W</text>
+<text x="4" y="332">5 Run NW</text>
+<text x="4" y="396">6 Run N</text>
+<text x="4" y="460">7 Run NE</text>
+<text x="4" y="524">8 Idle</text>
+<text x="4" y="588">9 Left paw</text>
+<text x="4" y="652">10 Sleep</text>
+<text x="4" y="716">11 Yarn</text>
+<text x="4" y="780">12 Roll</text>
+<text x="4" y="844">13 Sit</text>
+<text x="4" y="908">14 Stretch</text>
+<text x="4" y="972">15 Meow</text>
+<text x="4" y="1036">16 Purr</text>
+<text x="4" y="1100">17 Both paws</text>
+<text x="4" y="1164">18 Lie down</text>
+<text x="4" y="1228">19 Wake</text>
+<text x="4" y="1292">20 Fall</text>
+<text x="4" y="1356">21 Right paw</text>
+<text x="4" y="1420">22 Busy</text>
+<text x="4" y="1484">23 Walk E</text>
+<text x="4" y="1548">24 Walk SE</text>
+<text x="4" y="1612">25 Walk S</text>
+<text x="4" y="1676">26 Walk SW</text>
+<text x="4" y="1740">27 Walk W</text>
+<text x="4" y="1804">28 Walk NW</text>
+<text x="4" y="1868">29 Walk N</text>
+<text x="4" y="1932">30 Walk NE</text>
+</g>
+</svg>

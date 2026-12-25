@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "scripts": {
+    "draw": "npm run build:engine && node tools/export-atlas.cjs",
+    "test": "node tools/build-engine.cjs --check && node atlas-test.cjs && node behavior-test.cjs && node live-test.cjs && node test.cjs",
+    "verify-release": "node verify-release.cjs",
+    "build:engine": "node tools/build-engine.cjs",
+    "assets": "node tools/variants.cjs && node tools/icon.cjs",
+    "release": "node tools/release.cjs",
+    "package": "node tools/package.cjs",
+    "test:core": "cargo test --manifest-path core/Cargo.toml --locked"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "playwright-core": "1.66.1"
+  },
+  "version": "1.1.0",
+  "name": "petcursor"
+}
